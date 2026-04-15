@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascoticas | Tu tienda de productos para mascotas en Zaragoza</title>
+    <meta name="description" content="Mascoticas - Tienda de productos para mascotas en Zaragoza. Compra en tienda, recogida o a domicilio. Av. de Sta. Isabel, 20.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal 500
+                            600: '#0d9488', // Teal 600
+                            900: '#134e4a',
+                        },
+                        accent: '#f97316' // Orange 500
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling y utilidades */
+        html { scroll-behavior: smooth; }
+        .page-section { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-pattern {
+            background-color: #0d9488;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navegación -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <i data-lucide="paw-print" class="h-8 w-8 text-brand-600 mr-2"></i>
+                    <span class="font-bold text-2xl tracking-tight text-gray-900">Mascoticas</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="navigateTo('home')" class="text-gray-600 hover:text-brand-600 font-medium transition">Inicio</button>
+                    <button onclick="document.getElementById('contacto').scrollIntoView()" class="text-gray-600 hover:text-brand-600 font-medium transition">Contacto</button>
+                    <a href="tel:976572686" class="bg-brand-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-brand-700 transition flex items-center shadow-sm">
+                        <i data-lucide="phone" class="h-4 w-4 mr-2"></i> 976 57 26 86
+                    </a>
+                </div>
+                <!-- Menú móvil -->
+                <div class="md:hidden flex items-center">
+                    <a href="tel:976572686" class="text-brand-600 p-2">
+                        <i data-lucide="phone" class="h-6 w-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL DE PÁGINAS -->
+    <main class="flex-grow">
+        
+        <!-- PÁGINA INICIO -->
+        <div id="home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="hero-pattern text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 flex flex-col md:flex-row items-center justify-between">
+                    <div class="md:w-1/2 space-y-6 text-center md:text-left">
+                        <div class="inline-flex items-center bg-white/20 px-3 py-1 rounded-full text-sm font-medium backdrop-blur-sm mb-4">
+                            <i data-lucide="star" class="h-4 w-4 text-yellow-300 mr-1 fill-current"></i>
+                            <span>4.7 (222 reseñas)</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+                            Todo lo que tu mascota necesita, <span class="text-accent">en un solo lugar</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-brand-50 max-w-lg mx-auto md:mx-0">
+                            La mejor tienda de productos para mascotas en Zaragoza. Alimentación, accesorios, juguetes y mucho cuidado para tus mejores amigos.
+                        </p>
+                        <div class="pt-4 flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 justify-center md:justify-start">
+                            <button onclick="document.getElementById('info').scrollIntoView()" class="bg-accent text-white px-8 py-3 rounded-full font-bold hover:bg-orange-600 transition shadow-lg text-lg">
+                                Visítanos hoy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center">
+                        <div class="bg-white/10 p-8 rounded-full backdrop-blur-sm border border-white/20">
+                            <i data-lucide="dog" class="h-48 w-48 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicios Section -->
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-900">¿Cómo quieres comprar?</h2>
+                        <p class="mt-4 text-gray-600">Adaptamos nuestros servicios a tus necesidades</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-md transition border border-gray-100">
+                            <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-600">
+                                <i data-lucide="store" class="h-8 w-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Compra en tienda</h3>
+                            <p class="text-gray-600 flex-grow">Ven a visitarnos con tu mascota y descubre nuestro amplio catálogo con asesoramiento personalizado.</p>
+                            <span class="inline-block mt-4 text-brand-600 font-medium">Disponible ✔</span>
+                        </div>
+                        <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-md transition border border-gray-100">
+                            <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-600">
+                                <i data-lucide="package-check" class="h-8 w-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Recogida en tienda</h3>
+                            <p class="text-gray-600 flex-grow">Haz tu pedido por teléfono o email y ven a recogerlo cuando mejor te venga, sin esperas.</p>
+                            <span class="inline-block mt-4 text-brand-600 font-medium">Disponible ✔</span>
+                        </div>
+                        <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-md transition border border-gray-100">
+                            <div class="bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-600">
+                                <i data-lucide="truck" class="h-8 w-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">A domicilio</h3>
+                            <p class="text-gray-600 flex-grow">¿No puedes venir? Te llevamos los sacos de pienso y todos los accesorios directamente a la puerta de tu casa.</p>
+                            <span class="inline-block mt-4 text-brand-600 font-medium">Disponible ✔</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información y Contacto Section -->
+            <div id="info" class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col lg:flex-row">
+                        <!-- Mapa / Imagen placeholder -->
+                        <div class="lg:w-1/2 bg-gray-200 relative min-h-[300px] flex items-center justify-center">
+                            <div class="text-center p-6 bg-white/80 backdrop-blur rounded-xl shadow-sm m-4 z-10 max-w-sm">
+                                <i data-lucide="map-pin" class="h-10 w-10 text-accent mx-auto mb-2"></i>
+                                <h4 class="font-bold text-gray-900">Encuéntranos en Zaragoza</h4>
+                                <p class="text-sm text-gray-600 mt-1">Av. de Sta. Isabel, 20</p>
+                            </div>
+                            <!-- Mockup de mapa con CSS -->
+                            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#0d9488 1px, transparent 1px); background-size: 20px 20px;"></div>
+                        </div>
+                        
+                        <!-- Detalles -->
+                        <div id="contacto" class="lg:w-1/2 p-8 md:p-12">
+                            <h2 class="text-3xl font-bold text-gray-900 mb-8">Información de la tienda</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="bg-brand-100 p-3 rounded-full text-brand-600 mr-4 shrink-0">
+                                        <i data-lucide="map-pin" class="h-6 w-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 text-lg">Dirección</h4>
+                                        <p class="text-gray-600">Av. de Sta. Isabel, 20<br>Santa Isabel, 50016 Zaragoza</p>
+                                        <p class="text-sm text-gray-500 mt-1">Plus Code: M596+W6 Zaragoza</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="bg-brand-100 p-3 rounded-full text-brand-600 mr-4 shrink-0">
+                                        <i data-lucide="clock" class="h-6 w-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 text-lg">Horario</h4>
+                                        <div class="flex items-center text-gray-600">
+                                            <span class="inline-block w-2 h-2 rounded-full bg-green-500 mr-2"></span>
+                                            <span>Abierto hoy · Cierra a las 22:00</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="bg-brand-100 p-3 rounded-full text-brand-600 mr-4 shrink-0">
+                                        <i data-lucide="phone" class="h-6 w-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 text-lg">Teléfono</h4>
+                                        <a href="tel:976572686" class="text-brand-600 font-bold hover:underline text-xl">976 57 26 86</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA: AVISO LEGAL -->
+        <div id="legal" class="page-section bg-white">
+            <div class="max-w-4xl mx-auto px-4 py-16">
+                <button onclick="navigateTo('home')" class="mb-8 flex items-center text-brand-600 hover:text-brand-800 font-medium">
+                    <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i> Volver al inicio
+                </button>
+                <h1 class="text-3xl font-bold mb-8">Aviso Legal</h1>
+                
+                <div class="prose max-w-none text-gray-700 space-y-6">
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">1. Datos Identificativos</h2>
+                        <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos:</p>
+                        <ul class="list-disc pl-6 mt-2 space-y-1">
+                            <li><strong>Titular:</strong> Mascoticas</li>
+                            <li><strong>Domicilio:</strong> Av. de Sta. Isabel, 20, Santa Isabel, 50016 Zaragoza</li>
+                            <li><strong>Teléfono de contacto:</strong> 976 57 26 86</li>
+                            <li><strong>Actividad de la empresa:</strong> Tienda de productos para mascotas.</li>
+                        </ul>
+                    </section>
+                    
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">2. Usuarios</h2>
+                        <p>El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">3. Uso del Portal</h2>
+                        <p>La página web proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a Mascoticas o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">4. Propiedad Intelectual e Industrial</h2>
+                        <p>Mascoticas por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, selección de materiales usados, etc.), titularidad de Mascoticas o bien de sus licenciantes. Todos los derechos reservados.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">5. Exclusión de Garantías y Responsabilidad</h2>
+                        <p>Mascoticas no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA: POLÍTICA DE PRIVACIDAD -->
+        <div id="privacidad" class="page-section bg-white">
+            <div class="max-w-4xl mx-auto px-4 py-16">
+                <button onclick="navigateTo('home')" class="mb-8 flex items-center text-brand-600 hover:text-brand-800 font-medium">
+                    <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i> Volver al inicio
+                </button>
+                <h1 class="text-3xl font-bold mb-8">Política de Privacidad</h1>
+                
+                <div class="prose max-w-none text-gray-700 space-y-6">
+                    <p>En Mascoticas, la privacidad y seguridad de sus datos es nuestra prioridad. Esta política explica cómo recopilamos, utilizamos y protegemos su información personal en cumplimiento del Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">1. Responsable del Tratamiento</h2>
+                        <p>El responsable del tratamiento de los datos recabados por medio de este Sitio Web es Mascoticas, con domicilio en Av. de Sta. Isabel, 20, Santa Isabel, 50016 Zaragoza, y teléfono 976 57 26 86.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">2. Finalidad del Tratamiento</h2>
+                        <p>Los datos personales proporcionados serán tratados con las siguientes finalidades:</p>
+                        <ul class="list-disc pl-6 mt-2 space-y-1">
+                            <li>Atender sus consultas, peticiones de información o sugerencias (ej. vía telefónica).</li>
+                            <li>Gestionar los servicios de recogida en tienda o entrega a domicilio.</li>
+                            <li>Enviar comunicaciones comerciales sobre novedades, ofertas y productos (solo si ha dado su consentimiento expreso).</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">3. Conservación de los Datos</h2>
+                        <p>Los datos proporcionados se conservarán mientras se mantenga la relación comercial o durante los años necesarios para cumplir con las obligaciones legales. En el caso de suscripciones a comunicaciones comerciales, hasta que solicite su supresión.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">4. Legitimación</h2>
+                        <p>La base legal para el tratamiento de sus datos es la ejecución de un contrato o precontrato (para la gestión de pedidos) y el consentimiento explícito del interesado (para consultas y envío de publicidad).</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">5. Sus Derechos</h2>
+                        <p>Cualquier persona tiene derecho a obtener confirmación sobre si en Mascoticas estamos tratando datos personales que les conciernan, o no. Las personas interesadas tienen derecho a:</p>
+                        <ul class="list-disc pl-6 mt-2 space-y-1">
+                            <li>Solicitar el acceso a los datos personales relativos al interesado.</li>
+                            <li>Solicitar su rectificación o supresión.</li>
+                            <li>Solicitar la limitación de su tratamiento.</li>
+                            <li>Oponerse al tratamiento.</li>
+                            <li>Solicitar la portabilidad de los datos.</li>
+                        </ul>
+                        <p class="mt-2">Puede ejercer estos derechos dirigiendo una solicitud a nuestra dirección física en Zaragoza.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA: POLÍTICA DE COOKIES -->
+        <div id="cookies-policy" class="page-section bg-white">
+            <div class="max-w-4xl mx-auto px-4 py-16">
+                <button onclick="navigateTo('home')" class="mb-8 flex items-center text-brand-600 hover:text-brand-800 font-medium">
+                    <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i> Volver al inicio
+                </button>
+                <h1 class="text-3xl font-bold mb-8">Política de Cookies</h1>
+                
+                <div class="prose max-w-none text-gray-700 space-y-6">
+                    <p>En la web de Mascoticas utilizamos cookies para facilitar el uso de nuestra página web y adaptar su contenido para que te resulte más útil.</p>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">¿Qué son las cookies?</h2>
+                        <p>Una cookie es un pequeño fichero de texto que un sitio web almacena en el navegador del usuario. Las cookies facilitan el uso y la navegación por una página web y son esenciales para el funcionamiento de internet, aportando innumerables ventajas en la prestación de servicios interactivos.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">¿Qué tipos de cookies utilizamos?</h2>
+                        <ul class="list-disc pl-6 mt-2 space-y-3">
+                            <li><strong>Cookies técnicas:</strong> Son aquellas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan. Por ejemplo, controlar el tráfico, identificar la sesión o recordar elementos de un pedido.</li>
+                            <li><strong>Cookies de personalización:</strong> Permiten al usuario acceder al servicio con algunas características de carácter general predefinidas (ej. el idioma).</li>
+                            <li><strong>Cookies de análisis:</strong> Son aquellas que, bien tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">¿Cómo administrar o deshabilitar las cookies?</h2>
+                        <p>Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones del navegador instalado en tu ordenador:</p>
+                        <ul class="list-disc pl-6 mt-2 space-y-1">
+                            <li><strong>Chrome:</strong> Configuración -> Mostrar opciones avanzadas -> Privacidad -> Configuración de contenido.</li>
+                            <li><strong>Firefox:</strong> Herramientas -> Opciones -> Privacidad -> Historial -> Configuración Personalizada.</li>
+                            <li><strong>Safari:</strong> Preferencias -> Seguridad.</li>
+                            <li><strong>Edge:</strong> Configuración -> Perfiles -> Privacidad, búsqueda y servicios.</li>
+                        </ul>
+                        <p class="mt-2 text-sm text-gray-500">Ten en cuenta que si deshabilitas las cookies, algunas funciones de la web podrían no funcionar correctamente.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Col 1 -->
+                <div>
+                    <div class="flex items-center text-white mb-4">
+                        <i data-lucide="paw-print" class="h-6 w-6 mr-2"></i>
+                        <span class="font-bold text-xl tracking-tight">Mascoticas</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">Tu tienda de confianza para productos de mascotas en Zaragoza. Todo lo que tu amigo peludo necesita.</p>
+                    <div class="flex items-center space-x-2 text-yellow-400">
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <span class="text-sm font-medium text-gray-300">4.7 / 5 (222 reseñas)</span>
+                    </div>
+                </div>
+                
+                <!-- Col 2 -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Contacto</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="h-5 w-5 mr-2 text-brand-500 shrink-0"></i>
+                            <span>Av. de Sta. Isabel, 20<br>50016 Zaragoza</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="h-5 w-5 mr-2 text-brand-500 shrink-0"></i>
+                            <a href="tel:976572686" class="hover:text-white transition">976 57 26 86</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="clock" class="h-5 w-5 mr-2 text-brand-500 shrink-0"></i>
+                            <span>L-S: Abierto hasta las 22:00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Legal</h3>
+                    <ul class="space-y-2 text-sm flex flex-col items-start">
+                        <li><button onclick="navigateTo('legal')" class="hover:text-white transition hover:underline">Aviso Legal</button></li>
+                        <li><button onclick="navigateTo('privacidad')" class="hover:text-white transition hover:underline">Política de Privacidad</button></li>
+                        <li><button onclick="navigateTo('cookies-policy')" class="hover:text-white transition hover:underline">Política de Cookies</button></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Mascoticas Zaragoza. Todos los derechos reservados.</p>
+                <p class="mt-2 md:mt-0">Plus Code: M596+W6 Zaragoza</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Banner de Cookies (Simulado) -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 shadow-2xl z-50 transform transition-transform translate-y-0">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between">
+            <p class="text-sm mb-4 sm:mb-0 sm:pr-4 text-center sm:text-left text-gray-300">
+                Utilizamos cookies propias y de terceros para mejorar la experiencia de navegación. Al continuar, aceptas nuestra 
+                <button onclick="navigateTo('cookies-policy'); hideCookieBanner();" class="text-brand-400 hover:underline">política de cookies</button>.
+            </p>
+            <div class="flex space-x-3 shrink-0">
+                <button onclick="hideCookieBanner()" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded text-sm font-medium transition">Rechazar no esenciales</button>
+                <button onclick="hideCookieBanner()" class="bg-brand-600 hover:bg-brand-500 px-4 py-2 rounded text-sm font-medium text-white transition">Aceptar todo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Navegación SPA simple
+        function navigateTo(pageId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Scroll arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Control del banner de cookies
+        function hideCookieBanner() {
+            const banner = document.getElementById('cookie-banner');
+            banner.style.transform = 'translateY(100%)';
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 300);
+            // En un caso real aquí guardaríamos localStorage.setItem('cookiesAccepted', 'true');
+        }
+    </script>
+</body>
+</html>
